@@ -1,0 +1,566 @@
+/*
+ * Number Garden · Components
+ * Buttons, Ollie and the speech bubble, screens, level cards,
+ * results, sticker book, garden and toasts.
+ */
+
+/* ---------- Buttons ---------- */
+
+.primary {
+  border: 0;
+  border-radius: 15px;
+  padding: 12px 24px;
+  background: var(--purple);
+  color: #fff;
+  font-size: 16px;
+  box-shadow: 0 4px var(--purple-dark);
+}
+
+.primary:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px var(--purple-dark);
+}
+
+.secondary {
+  border: 2px solid #ddd3f5;
+  border-radius: 14px;
+  padding: 10px 18px;
+  background: #fff;
+  color: #4c3b84;
+  font-size: 14px;
+}
+
+.quiet,
+.listen {
+  border: 1px solid #e4dfd1;
+  border-radius: 14px;
+  padding: 10px 14px;
+  background: #fff;
+  color: #4c3b84;
+  font-size: 14px;
+}
+
+.quiet.small {
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+.listen {
+  padding: 6px 11px;
+  font-size: 12px;
+}
+
+.panel-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+/* "Levels" and "Show me how" only appear while playing. */
+.play-only {
+  display: none;
+}
+
+body[data-screen="play"] .play-only {
+  display: inline-block;
+}
+
+/* ---------- Game card ---------- */
+
+.game-shell {
+  padding: 18px;
+  border: 2px solid #fff;
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+  box-shadow: 0 12px 34px #6069411c, 0 3px 0 #e0d9bd;
+}
+
+/* ---------- Ollie and the speech bubble ---------- */
+
+.teacher {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 12px 0 9px;
+}
+
+.owl {
+  position: relative;
+  flex: 0 0 124px;
+  width: 124px;
+  text-align: center;
+}
+
+.owl svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.owl span {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  color: #6550a4;
+}
+
+.bubble {
+  position: relative;
+  flex: 1;
+  padding: 12px 16px;
+  border: 1px solid #e3d7fa;
+  border-radius: 19px;
+  background: var(--purple-soft);
+}
+
+.bubble::before {
+  content: "";
+  position: absolute;
+  left: -9px;
+  top: 40%;
+  width: 15px;
+  height: 15px;
+  background: var(--purple-soft);
+  border-left: 1px solid #e3d7fa;
+  border-bottom: 1px solid #e3d7fa;
+  transform: rotate(45deg);
+}
+
+.tag {
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.2px;
+  color: var(--purple);
+}
+
+.bubble h2 {
+  margin: 4px 0 5px;
+  font-size: clamp(20px, 4vw, 29px);
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+}
+
+.bubble p {
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.bubble-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* ---------- Start, level and result screens ---------- */
+
+.start-panel,
+.level-panel,
+.result-panel {
+  padding: 24px 18px;
+  border: 1px solid #c9e6c3;
+  border-radius: 21px;
+  background: var(--green-soft);
+  text-align: center;
+}
+
+.start-panel h2,
+.level-panel h2,
+.result-panel h2 {
+  margin: 8px 0;
+  font-size: 27px;
+  color: #345e41;
+}
+
+.start-panel p,
+.result-panel p {
+  max-width: 500px;
+  margin: 8px auto 17px;
+  color: #465b45;
+}
+
+.start-panel small {
+  display: block;
+  margin-top: 15px;
+  font-size: 11px;
+  color: #65765e;
+}
+
+.flowers {
+  font-size: 32px;
+  color: #ea9b71;
+}
+
+/* ---------- Level cards ---------- */
+
+.level-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin: 16px 0 4px;
+  padding: 0;
+  list-style: none;
+}
+
+.level-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 100%;
+  padding: 14px;
+  border: 2px solid #fff;
+  border-radius: 18px;
+  background: var(--paper);
+  color: var(--ink);
+  text-align: left;
+  box-shadow: 0 4px #c9e6c3;
+  animation: rise 0.45s var(--delay, 0ms) both ease-out;
+}
+
+.level-card:not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px #b2d9aa;
+}
+
+.level-card.locked {
+  background: #f3f1ea;
+  box-shadow: none;
+}
+
+.level-emoji {
+  display: grid;
+  place-items: center;
+  flex: 0 0 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: #fff3cf;
+  font-size: 30px;
+}
+
+.level-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 2px;
+}
+
+.level-text strong {
+  font-size: 15px;
+}
+
+.level-text small {
+  font-size: 11px;
+  font-weight: 600;
+  color: #5f6b58;
+}
+
+.level-text .level-ages {
+  color: var(--purple);
+  font-weight: 800;
+}
+
+.level-stars,
+.level-lock {
+  align-self: flex-start;
+  padding: 4px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.level-stars {
+  background: #fff3cf;
+  color: #775a15;
+}
+
+.level-lock {
+  max-width: 90px;
+  white-space: normal;
+  background: #ebe7f7;
+  color: #5a4a8f;
+}
+
+/* ---------- Results ---------- */
+
+.trophy {
+  font-size: 70px;
+}
+
+.round-stars {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  font-size: 46px;
+  line-height: 1;
+}
+
+.round-stars .star {
+  color: #d8d2bf;
+}
+
+.round-stars .star.earned {
+  color: #f0ac34;
+  animation: star-in 0.5s var(--delay, 0ms) both cubic-bezier(.3, 1.6, .5, 1);
+}
+
+.result-stats {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px auto 8px;
+}
+
+.result-stats div {
+  flex: 1;
+  min-width: 100px;
+  max-width: 180px;
+  padding: 12px;
+  border-radius: 15px;
+  background: var(--paper);
+}
+
+.result-stats strong,
+.result-stats span {
+  display: block;
+}
+
+.result-stats strong {
+  font-size: 27px;
+  color: var(--purple);
+}
+
+.result-stats span {
+  font-size: 12px;
+  color: #566349;
+}
+
+.new-stickers {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.new-stickers-title {
+  flex-basis: 100%;
+  max-width: none !important;
+  margin: 0 !important;
+  font-weight: 900;
+  color: var(--purple) !important;
+}
+
+.sticker-chip {
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: #fff3cf;
+  font-size: 13px;
+  font-weight: 800;
+  animation: rise 0.5s both ease-out;
+}
+
+/* ---------- Sticker book and garden dialogs ---------- */
+
+.book {
+  width: min(640px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  padding: 18px;
+  border: 0;
+  border-radius: 24px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 20px 60px #0003;
+}
+
+.book::backdrop {
+  background: #26355266;
+}
+
+.book-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.book-head h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.close {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--purple-soft);
+  color: var(--purple);
+  font-size: 18px;
+}
+
+.sticker-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sticker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 8px;
+  border-radius: 16px;
+  background: #fff3cf;
+  text-align: center;
+}
+
+.sticker strong {
+  font-size: 13px;
+}
+
+.sticker small {
+  font-size: 11px;
+  color: #6c725e;
+}
+
+.sticker-emoji {
+  font-size: 40px;
+  line-height: 1.1;
+}
+
+.sticker.locked {
+  background: #f1efe8;
+}
+
+.sticker.locked .sticker-emoji {
+  filter: grayscale(1);
+  opacity: 0.35;
+}
+
+.garden-view {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-end;
+  gap: 4px;
+  min-height: 140px;
+  max-height: 50vh;
+  overflow-y: auto;
+  margin: 12px 0;
+  padding: 16px;
+  border-radius: 18px;
+  background: linear-gradient(#e1f4ff 0 35%, #c8e7b4 35%);
+}
+
+.garden-plant {
+  font-size: 30px;
+  animation: grow 0.5s var(--delay, 0ms) both cubic-bezier(.3, 1.6, .5, 1);
+}
+
+.garden-plant.tree {
+  font-size: 40px;
+}
+
+.garden-empty {
+  width: 100%;
+  align-self: center;
+  text-align: center;
+  font-weight: 800;
+  color: #4d6852;
+}
+
+/* ---------- Toasts ---------- */
+
+.toast-area {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.toast {
+  padding: 12px 20px;
+  border-radius: 16px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 800;
+  box-shadow: 0 8px 24px #0003;
+  animation: toast-in 0.4s both cubic-bezier(.3, 1.4, .5, 1);
+}
+
+.toast.leaving {
+  animation: toast-out 0.4s both ease-in;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 550px) {
+  .game-shell { padding: 10px; border-radius: 20px; }
+  .teacher { gap: 8px; }
+  .owl { flex-basis: 82px; width: 82px; }
+  .bubble { padding: 10px; }
+  .bubble p { font-size: 12px; }
+  .quiet { padding: 8px; font-size: 12px; }
+  .result-stats div { min-width: 85px; padding: 8px; }
+  .level-list { grid-template-columns: 1fr; }
+}
+
+/* ---------- Language picker (start screen) ---------- */
+
+.language-picker {
+  margin: 6px auto 14px;
+}
+
+.language-picker h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  color: #5f4c96;
+}
+
+.language-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.lang-option {
+  min-width: 104px;
+  min-height: 44px;
+  padding: 6px 16px;
+  border: 2px solid #d9cdf5;
+  border-radius: 999px;
+  background: #fff;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 800;
+  color: #4b3c84;
+  cursor: pointer;
+  transition: transform 0.15s, background 0.15s;
+}
+
+.lang-option:hover {
+  transform: translateY(-2px);
+}
+
+.lang-option[aria-pressed="true"] {
+  border-color: #7b62c9;
+  background: #7b62c9;
+  color: #fff;
+  box-shadow: 0 3px #5a46a0;
+}

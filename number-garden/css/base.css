@@ -1,0 +1,244 @@
+/*
+ * Number Garden · Base styles
+ * Colours, page layout, header, intro and footer.
+ */
+
+:root {
+  --ink: #263552;
+  --ink-soft: #584d70;
+  --purple: #6750b2;
+  --purple-dark: #49368c;
+  --purple-soft: #f0eaff;
+  --green: #248050;
+  --green-soft: #e4f4df;
+  --orange: #9a531e;
+  --paper: #fffdf7;
+  --page: #f6f1df;
+  --gold: #ffd66c;
+  --radius-lg: 28px;
+  --radius-md: 18px;
+  --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", "Noto Sans Bengali", "Nirmala UI", "Kohinoor Devanagari", "Kohinoor Bangla", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: var(--font);
+  background-color: var(--page);
+  background-image:
+    radial-gradient(circle at 8% 20%, #e2f1c9 0, transparent 29%),
+    radial-gradient(circle at 96% 12%, #f9dcd8 0, transparent 30%);
+}
+
+button {
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 3px solid #173eaa;
+  outline-offset: 3px;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.app {
+  max-width: 960px;
+  margin: auto;
+  padding: 20px 24px 14px;
+}
+
+/* ---------- Header ---------- */
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand strong {
+  display: block;
+  font-size: 21px;
+  letter-spacing: -0.5px;
+}
+
+.brand small {
+  display: block;
+  font-size: 12px;
+  color: #697052;
+}
+
+.logo {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 16px;
+  background: var(--gold);
+  color: #725128;
+  font-size: 32px;
+  box-shadow: 0 3px #e4b95b;
+}
+
+.settings {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+/* ---------- Intro ---------- */
+
+.hero {
+  padding: 23px 0 19px;
+  text-align: center;
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #5f4c96;
+}
+
+h1 {
+  margin: 8px 0;
+  font-size: clamp(28px, 5vw, 46px);
+  line-height: 1.06;
+  letter-spacing: -1.8px;
+  color: #354b43;
+}
+
+.hero p {
+  margin: 8px 0 14px;
+  font-size: 15px;
+  color: #52604c;
+}
+
+.chips {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.chips > span {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 800;
+  background: #dcedff;
+}
+
+.chips > span:nth-child(2) { background: #ffe3b2; }
+.chips > span:nth-child(3) { background: #e6dcff; }
+.chips > span:nth-child(4) { background: #d4edc9; }
+
+/* While playing, the intro is hidden so the game board fits on screen. */
+body[data-screen="play"] .hero {
+  display: none;
+}
+
+body[data-screen="play"] .app {
+  padding-top: 12px;
+}
+
+body[data-screen="play"] .top {
+  margin-bottom: 12px;
+}
+
+/* ---------- Footer ---------- */
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px 4px;
+  font-size: 11px;
+  color: #6c725e;
+}
+
+.link-button {
+  border: 0;
+  padding: 4px;
+  background: none;
+  color: #6c725e;
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 550px) {
+  .app { padding: 12px 9px; }
+  .hero { padding: 16px 0 13px; }
+  .brand strong { font-size: 17px; }
+  .brand small { font-size: 10px; }
+  .logo { width: 38px; height: 38px; font-size: 26px; }
+  footer { font-size: 10px; }
+}
+
+/* ---------- Language ---------- */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Hindi and Bengali letters are taller; uppercase spacing doesn't apply to them. */
+html:not([lang="en"]) .eyebrow,
+html:not([lang="en"]) .tag {
+  letter-spacing: 0.5px;
+}
+
+html:not([lang="en"]) h1 {
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+
+.language-select {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 4px 0 10px;
+  border: 2px solid #e1d8f6;
+  border-radius: 999px;
+  background: #fff;
+  font-weight: 800;
+}
+
+.language-select select {
+  min-height: 36px;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: #4b3c84;
+  cursor: pointer;
+}

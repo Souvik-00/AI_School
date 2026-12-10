@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Number Garden – a playful maths adventure for children aged 5 to 9.">
+  <title>Number Garden · Maths Adventure</title>
+
+  <!-- Hindi and Bengali fonts (the page still works offline with system fonts). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@500;700;800&family=Noto+Sans+Devanagari:wght@500;700;800&display=swap">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/game.css">
+  <link rel="stylesheet" href="css/animations.css">
+
+  <!-- Scripts load in this order (defer keeps the order and waits for the page). -->
+  <script defer src="js/core/utils.js"></script>
+  <script defer src="js/i18n/i18n.js"></script>
+  <script defer src="js/i18n/en.js"></script>
+  <script defer src="js/i18n/hi.js"></script>
+  <script defer src="js/i18n/bn.js"></script>
+  <script defer src="js/config/levels.js"></script>
+  <script defer src="js/config/stickers.js"></script>
+  <script defer src="js/themes/registry.js"></script>
+  <script defer src="js/themes/addition.js"></script>
+  <script defer src="js/themes/subtraction.js"></script>
+  <script defer src="js/themes/multiplication.js"></script>
+  <script defer src="js/themes/division.js"></script>
+  <script defer src="js/services/storage.js"></script>
+  <script defer src="js/services/speech.js"></script>
+  <script defer src="js/services/sound.js"></script>
+  <script defer src="js/core/question-generator.js"></script>
+  <script defer src="js/core/model-layout.js"></script>
+  <script defer src="js/core/show-me-how-steps.js"></script>
+  <script defer src="js/core/progress.js"></script>
+  <script defer src="js/ui/owl.js"></script>
+  <script defer src="js/ui/hud.js"></script>
+  <script defer src="js/ui/screens.js"></script>
+  <script defer src="js/ui/sticker-book.js"></script>
+  <script defer src="js/ui/garden.js"></script>
+  <script defer src="js/ui/celebrations.js"></script>
+  <script defer src="js/phaser/helpers.js"></script>
+  <script defer src="js/phaser/backdrops.js"></script>
+  <script defer src="js/phaser/effects.js"></script>
+  <script defer src="js/phaser/model-view.js"></script>
+  <script defer src="js/phaser/show-me-how.js"></script>
+  <script defer src="js/phaser/answer-modes/drag-cards.js"></script>
+  <script defer src="js/phaser/answer-modes/drag-to-basket.js"></script>
+  <script defer src="js/phaser/answer-modes/missing-number.js"></script>
+  <script defer src="js/phaser/answer-modes/pop-the-bubble.js"></script>
+  <script defer src="js/phaser/answer-modes/true-or-false.js"></script>
+  <script defer src="js/phaser/phaser-game.js"></script>
+  <script defer src="js/fallback/fallback-game.js"></script>
+  <script defer src="js/core/game-controller.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+
+<body data-screen="start">
+  <main class="app">
+
+    <!-- Header -->
+    <header class="top">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">✦</span>
+        <div>
+          <strong data-i18n="app.name">Number Garden</strong>
+          <small data-i18n="app.tagline">Little learning adventures</small>
+        </div>
+      </div>
+      <div class="settings">
+        <label class="language-select">
+          <span aria-hidden="true">🌐</span>
+          <span class="visually-hidden" data-i18n="settings.language">Language</span>
+          <select id="languageSelect"></select>
+        </label>
+        <button id="soundToggle" class="quiet" type="button" aria-pressed="true">🎵 Sounds on</button>
+        <button id="voiceToggle" class="quiet" type="button" aria-pressed="true">🔊 Voice on</button>
+      </div>
+    </header>
+
+    <!-- Intro -->
+    <section class="hero">
+      <div class="eyebrow" id="heroEyebrow">MATHS ADVENTURE · 4 LEVELS · 12 WORLDS</div>
+      <h1 data-i18n="hero.title">Grow your maths magic!</h1>
+      <p data-i18n="hero.text">Play with numbers, grow a garden and collect stickers with Ollie.</p>
+      <div class="chips" id="topicChips">
+        <span>＋ <span data-i18n="operations.addition.name">Addition</span></span>
+        <span>− <span data-i18n="operations.subtraction.name">Subtraction</span></span>
+        <span>× <span data-i18n="operations.multiplication.name">Multiplication</span></span>
+        <span>÷ <span data-i18n="operations.division.name">Division</span></span>
+      </div>
+    </section>
+
+    <section class="game-shell" aria-label="Maths game">
+
+      <!-- Progress bar: one flower slot per question -->
+      <div class="hud">
+        <span id="progressLabel" class="hud-label">Ready to play?</span>
+        <div id="gardenPath" class="garden-path" role="progressbar" data-i18n-aria="hud.progressLabel" aria-label="Questions solved" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" hidden></div>
+        <span id="streakCount" class="streak" hidden></span>
+        <span id="starCount" class="star-count"></span>
+        <button id="quit" class="quiet small play-only" type="button" data-i18n="hud.levels">🗺️ Levels</button>
+      </div>
+
+      <!-- Ollie and the speech bubble -->
+      <div class="teacher">
+        <div class="owl" id="owl" aria-hidden="true">
+          <svg viewBox="0 0 180 160">
+            <ellipse cx="90" cy="151" rx="51" ry="6" fill="#b8d9b0"/>
+            <path d="M47 51 39 12 73 33M107 33 141 12 133 51" fill="#6550a4" stroke="#44347e" stroke-width="3" stroke-linejoin="round"/>
+            <ellipse cx="90" cy="86" rx="58" ry="65" fill="#8c72d2" stroke="#6550a4" stroke-width="3"/>
+            <ellipse cx="90" cy="107" rx="37" ry="39" fill="#f6d9ae"/>
+            <path class="wing wing-left" d="M42 69 Q4 83 22 119 Q35 128 48 97" fill="#6550a4" stroke="#44347e" stroke-width="2"/>
+            <path class="wing wing-right" d="M138 69 Q176 83 158 119 Q145 128 132 97" fill="#6550a4" stroke="#44347e" stroke-width="2"/>
+            <circle cx="66" cy="62" r="27" fill="#fff8e8"/>
+            <circle cx="114" cy="62" r="27" fill="#fff8e8"/>
+            <g class="eyes" fill="#273451">
+              <circle cx="70" cy="64" r="11"/>
+              <circle cx="110" cy="64" r="11"/>
+              <circle cx="73" cy="60" r="4" fill="white"/>
+              <circle cx="113" cy="60" r="4" fill="white"/>
+            </g>
+            <circle cx="47" cy="87" r="8" fill="#f29ab1"/>
+            <circle cx="133" cy="87" r="8" fill="#f29ab1"/>
+            <path d="M79 82 Q90 76 101 82 L90 96 Z" fill="#ffa83d" stroke="#db8326" stroke-width="2"/>
+            <ellipse class="mouth" cx="90" cy="88" rx="7" ry="3" fill="#713c39"/>
+            <path d="M74 112q5 7 10 0m12 0q5 7 10 0m-20 13q5 7 10 0" fill="none" stroke="#dcac88" stroke-width="3" stroke-linecap="round"/>
+            <path d="M58 145q8-9 17 0m30 0q8-9 17 0" fill="none" stroke="#e99a35" stroke-width="7" stroke-linecap="round"/>
+            <text class="think" x="150" y="34" font-size="34" font-weight="900" fill="#6750b2">?</text>
+          </svg>
+          <span data-i18n="owl.name">OLLIE</span>
+        </div>
+        <div class="bubble">
+          <span class="tag" id="operation">LET'S EXPLORE</span>
+          <h2 id="prompt">Hello, little explorer!</h2>
+          <p id="hint">Pick a level, answer questions in lots of different worlds, and grow your very own number garden.</p>
+          <div class="bubble-actions">
+            <button id="listen" class="listen" type="button" data-i18n="bubble.listen">🔊 Listen again</button>
+            <button id="showMe" class="listen play-only" type="button" data-i18n="bubble.showMe">👀 Show me how</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Screen 1: start -->
+      <div id="startPanel" class="start-panel">
+        <div class="flowers" aria-hidden="true">✿ &nbsp; 🌱 &nbsp; ✿</div>
+        <div class="language-picker">
+          <h3 data-i18n="start.chooseLanguage">Choose your language</h3>
+          <div id="languageButtons" class="language-buttons" role="group" data-i18n-aria="start.chooseLanguage"></div>
+        </div>
+        <h2 data-i18n="start.heading">Ready, set, count!</h2>
+        <p data-i18n="start.text">There's no timer. Take your time, try again whenever you need, and tap “Show me how” if you get stuck.</p>
+        <button id="start" class="primary" type="button" data-i18n="start.play">Play now ➜</button>
+        <small id="engineStatus">Loading the game engine…</small>
+      </div>
+
+      <!-- Screen 2: level map -->
+      <div id="levelPanel" class="level-panel" hidden>
+        <h2 data-i18n="levels.heading">Choose your level</h2>
+        <ol id="levelList" class="level-list"></ol>
+        <div class="panel-actions">
+          <button class="secondary" type="button" data-open="garden" data-i18n="buttons.garden">🌻 My garden</button>
+          <button class="secondary" type="button" data-open="stickers" data-i18n="buttons.stickers">📒 Sticker book</button>
+        </div>
+      </div>
+
+      <!-- Screen 3: playing -->
+      <div id="playPanel" class="play-panel" hidden>
+        <div class="board-wrap">
+          <div id="gameHost" class="game-host" data-i18n-aria="board.aria" aria-label="Game board: drag, pop or tap to answer"></div>
+          <div id="streakBanner" class="streak-banner" aria-hidden="true" hidden></div>
+        </div>
+        <div id="tapOptions" class="tap-options" data-i18n-aria="game.answerButtons" aria-label="Answer buttons"></div>
+        <div class="feedback-row">
+          <p id="feedback" role="status" aria-live="polite"></p>
+          <button id="next" class="primary next" type="button" data-i18n="buttons.next" hidden>Next question ➜</button>
+        </div>
+      </div>
+
+      <!-- Screen 4: results -->
+      <div id="resultPanel" class="result-panel" hidden>
+        <div class="trophy" aria-hidden="true">🏆</div>
+        <h2 id="resultTitle">You grew a garden!</h2>
+        <div id="roundStars" class="round-stars" role="img"></div>
+        <p id="resultText"></p>
+        <div class="result-stats">
+          <div><strong id="firstTry">0/10</strong><span data-i18n="results.firstTry">Right first time</span></div>
+          <div><strong id="retryCount">0</strong><span data-i18n="results.extraTries">Extra tries</span></div>
+          <div><strong id="bestStreak">0</strong><span data-i18n="results.bestStreak">Best streak</span></div>
+        </div>
+        <div id="newStickers" class="new-stickers" hidden></div>
+        <div class="panel-actions">
+          <button id="again" class="primary" type="button" data-i18n="buttons.again">Play again ↻</button>
+          <button id="nextLevel" class="primary" type="button" hidden>Next level ➜</button>
+        </div>
+        <div class="panel-actions">
+          <button id="toLevels" class="secondary" type="button" data-i18n="buttons.toLevels">🗺️ Choose level</button>
+          <button class="secondary" type="button" data-open="garden" data-i18n="buttons.garden">🌻 My garden</button>
+          <button class="secondary" type="button" data-open="stickers" data-i18n="buttons.stickers">📒 Sticker book</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span data-i18n="footer.made">Made for curious little minds 🌱</span>
+      <span id="runtime">HTML · CSS · JS · Phaser</span>
+      <button id="resetProgress" class="link-button" type="button" data-i18n="footer.reset">Start a new garden</button>
+    </footer>
+  </main>
+
+  <!-- Sticker book -->
+  <dialog id="stickerDialog" class="book" aria-labelledby="stickerTitle">
+    <div class="book-head">
+      <h2 id="stickerTitle" data-i18n="stickers.title">📒 My sticker book</h2>
+      <button class="close" type="button" data-close data-i18n-aria="stickers.close" aria-label="Close sticker book">✕</button>
+    </div>
+    <p id="stickerSummary"></p>
+    <ul id="stickerGrid" class="sticker-grid"></ul>
+  </dialog>
+
+  <!-- Garden -->
+  <dialog id="gardenDialog" class="book" aria-labelledby="gardenTitle">
+    <div class="book-head">
+      <h2 id="gardenTitle" data-i18n="garden.title">🌻 My garden</h2>
+      <button class="close" type="button" data-close data-i18n-aria="garden.close" aria-label="Close garden">✕</button>
+    </div>
+    <div id="gardenView" class="garden-view"></div>
+    <p id="gardenSummary"></p>
+  </dialog>
+
+  <div id="toastArea" class="toast-area" aria-live="polite"></div>
+  <div id="confetti" class="confetti" aria-hidden="true"></div>
+</body>
+</html>

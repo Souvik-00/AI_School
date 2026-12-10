@@ -1,0 +1,463 @@
+/*
+ * Number Garden · Game area
+ * Progress bar, game board, answer buttons, feedback and the
+ * HTML fallback board (classes starting with "fb-").
+ */
+
+/* ---------- Progress bar ("garden path") ---------- */
+
+.hud {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 850;
+}
+
+.garden-path {
+  display: flex;
+  flex: 1;
+  min-width: 180px;
+  gap: 3px;
+  padding: 4px;
+  border-radius: 20px;
+  background: #eee9dc;
+}
+
+.slot {
+  display: grid;
+  place-items: center;
+  flex: 1;
+  height: 26px;
+  border-radius: 13px;
+  color: #b9b29c;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.slot.current {
+  background: #fff;
+  box-shadow: 0 0 0 2px #b8a6ec inset;
+}
+
+.slot.bloom {
+  background: #d9f0d0;
+}
+
+.slot.bloom.helped {
+  background: #fdf0d2;
+}
+
+.slot.grow {
+  animation: grow 0.6s cubic-bezier(.3, 1.6, .5, 1);
+}
+
+.star-count {
+  white-space: nowrap;
+  color: #775a15;
+}
+
+.streak {
+  padding: 3px 9px;
+  border-radius: 12px;
+  background: #ffe3c4;
+  color: #a64b12;
+  white-space: nowrap;
+  animation: grow 0.4s cubic-bezier(.3, 1.6, .5, 1);
+}
+
+/* ---------- Game board ---------- */
+
+.board-wrap {
+  position: relative;
+}
+
+.game-host {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 800 / 450;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: #e2f4ea;
+  touch-action: none;
+}
+
+.game-host:empty::before {
+  content: attr(data-loading);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  color: #4d6852;
+}
+
+.game-host canvas {
+  display: block;
+  max-width: 100%;
+  margin: auto;
+  touch-action: none;
+}
+
+.streak-banner {
+  position: absolute;
+  left: 50%;
+  top: 38%;
+  z-index: 5;
+  padding: 12px 26px;
+  border-radius: 22px;
+  background: #fffdf7f2;
+  color: #a64b12;
+  font-size: clamp(22px, 5vw, 40px);
+  font-weight: 900;
+  white-space: nowrap;
+  box-shadow: 0 10px 30px #0002;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.streak-banner.show {
+  animation: banner 1.7s both ease-out;
+}
+
+/* ---------- Answer buttons and feedback ---------- */
+
+.tap-options {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 9px 0 2px;
+}
+
+.tap-options span {
+  font-size: 12px;
+  color: #676b60;
+}
+
+.tap-option {
+  min-width: 44px;
+  min-height: 40px;
+  padding: 7px 15px;
+  border: 1px solid #dbd4ed;
+  border-radius: 11px;
+  background: #f4efff;
+  color: #4b3c79;
+}
+
+.tap-option.tried {
+  text-decoration: line-through;
+}
+
+.feedback-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+}
+
+.feedback-row p {
+  margin: 6px 0;
+  font-size: 15px;
+  font-weight: 750;
+  color: #4a5950;
+}
+
+.feedback-row p.good { color: #207348; }
+.feedback-row p.retry { color: var(--orange); }
+
+.next {
+  padding: 10px 17px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+/* ---------- HTML fallback board ---------- */
+
+.fb-board {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: linear-gradient(var(--sky) 0 72%, var(--ground) 72%);
+  touch-action: none;
+  user-select: none;
+}
+
+.fb-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.fb-board * {
+  position: absolute;
+}
+
+.fb-board .fb-basket-text,
+.fb-board .fb-basket-text *,
+.fb-board .fb-equation *,
+.fb-board .fb-claim * {
+  position: static;
+}
+
+.fb-center {
+  transform: translate(-50%, -50%);
+}
+
+.fb-chip,
+.fb-caption {
+  top: 1.3%;
+  padding: 0.6% 2%;
+  border-radius: 20px;
+  font-weight: 800;
+}
+
+.fb-chip {
+  left: 2%;
+  background: #ffffffeb;
+  color: #3d3366;
+}
+
+.fb-caption.pop {
+  animation: scale-in 0.35s cubic-bezier(.3, 1.6, .5, 1);
+}
+
+.fb-caption {
+  left: 50%;
+  background: var(--purple);
+  color: #fff;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.fb-panel {
+  border: 3px solid #fff;
+  border-radius: 20px;
+  box-shadow: 0 4px 0 #0000001a;
+}
+
+.fb-box {
+  border: 2px solid;
+  border-radius: 14px;
+  background: #ffffffd1;
+  transition: background 0.3s;
+}
+
+.fb-box.highlight {
+  background: #fff3b0;
+  border-color: #f0ac34 !important;
+}
+
+.fb-tab {
+  display: grid;
+  place-items: center;
+  width: 3.8%;
+  aspect-ratio: 1;
+  border: 2px solid;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.fb-sign {
+  color: var(--purple);
+  font-weight: 900;
+}
+
+.fb-item {
+  line-height: 1;
+  transition: left 0.8s ease-in-out, top 0.8s ease-in-out, font-size 0.8s, opacity 0.6s, transform 0.6s;
+}
+
+.fb-item.removed {
+  opacity: 0.5;
+}
+
+.fb-item.removed::after {
+  content: "✕";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #d1495b;
+  font-weight: 900;
+}
+
+.fb-item.ghost {
+  opacity: 0.22;
+}
+
+.fb-item.fly-away {
+  opacity: 0;
+  transform: translate(-50%, -260%) rotate(25deg);
+}
+
+.fb-item.bump {
+  animation: bump 0.3s ease-out;
+}
+
+.fb-badge {
+  display: grid;
+  place-items: center;
+  min-width: 3.8%;
+  aspect-ratio: 1;
+  padding: 0 0.4%;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  background: var(--purple);
+  color: #fff;
+  font-weight: 900;
+  z-index: 3;
+  animation: scale-in 0.35s cubic-bezier(.3, 1.6, .5, 1);
+}
+
+.fb-basket {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  border: 4px solid #947dce;
+  border-radius: 20px;
+  background: var(--paper);
+  color: var(--purple);
+  font-weight: 900;
+}
+
+.fb-basket-icon {
+  position: static !important;
+}
+
+.fb-basket-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.1;
+}
+
+.fb-basket.good,
+.fb-slot.good,
+.fb-pill.good {
+  border-color: #4f9d61;
+  background: #d3f1c9;
+  color: var(--green);
+}
+
+.fb-basket.bad,
+.fb-slot.bad {
+  animation: shake 0.4s;
+  border-color: #e0864a;
+}
+
+.fb-equation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.2%;
+  border-radius: 22px;
+  background: #fffffff0;
+  font-weight: 900;
+}
+
+.fb-slot {
+  display: inline-grid;
+  place-items: center;
+  min-width: 18%;
+  height: 84%;
+  border: 4px solid #947dce;
+  border-radius: 14px;
+  background: #f4efff;
+  color: var(--purple);
+}
+
+.fb-card {
+  width: calc(132 / 800 * 100cqw);
+  height: calc(72 / 800 * 100cqw);
+  border: 3px solid #fff;
+  border-radius: 16px;
+  color: #29344e;
+  box-shadow: 0 5px #0002;
+  touch-action: none;
+  z-index: 2;
+  animation: fade-in 0.45s both ease-out;
+}
+
+.fb-card.dragging {
+  z-index: 5;
+  box-shadow: 0 10px 20px #0003;
+}
+
+.fb-card.wobble,
+.fb-choice.wobble {
+  animation: wobble 0.35s;
+}
+
+.fb-pill {
+  display: grid;
+  place-items: center;
+  border: 2px solid #e3d7fa;
+  border-radius: 30px;
+  background: #fffffff0;
+  font-weight: 900;
+  transition: background 0.3s;
+}
+
+.fb-claim {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-radius: 22px;
+}
+
+.fb-claim small {
+  color: var(--purple);
+}
+
+.fb-bubble {
+  width: calc(100 / 800 * 100cqw);
+  aspect-ratio: 1;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #fff 0 9%, #bfe6ffcc 10%);
+  color: #21406b;
+  animation: float 2.4s ease-in-out infinite alternate;
+}
+
+.fb-bubble.wrong {
+  background: radial-gradient(circle at 32% 28%, #fff 0 9%, #ffb8a8cc 10%);
+}
+
+.fb-bubble.popped {
+  animation: pop 0.3s forwards;
+}
+
+.fb-choice {
+  border: 3px solid #fff;
+  border-radius: 18px;
+  color: #29344e;
+  box-shadow: 0 5px #0002;
+}
+
+.fb-true { background: #b9ecc0; }
+.fb-false { background: #ffd0b0; }
+
+.fb-bubble.faded,
+.fb-choice.faded {
+  opacity: 0.4;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 550px) {
+  .hud { font-size: 11px; gap: 6px; }
+  .slot { height: 22px; font-size: 13px; }
+  .feedback-row p { font-size: 12px; }
+  .next { padding: 9px; font-size: 12px; }
+  .tap-option { min-height: 44px; }
+}
+
+.fb-badge.small {
+  min-width: 3%;
+}
