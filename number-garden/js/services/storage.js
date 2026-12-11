@@ -23,7 +23,7 @@
       memoryWins: 0,
       themesSeen: [],
       stickers: [],            // ids of earned stickers
-      settings: { voice: true, sounds: true }
+      settings: { voice: true, sounds: true, voiceSpeed: 'normal' }
     };
   }
 
@@ -59,7 +59,7 @@
       }
     },
 
-    /** Clears progress but keeps the voice and sound settings. */
+    /** Clears progress but keeps the voice, speed and sound settings. */
     reset() {
       const settings = this.data.settings;
       this.data = defaultProgress();

@@ -13,6 +13,10 @@
     name: 'বাংলা',
     htmlLang: 'bn',
     speechLang: 'bn-IN',
+    speechRate: 0.8,
+    speechPitch: 1.05,
+    // Parts of voice names, best first (Windows/Edge, Chrome, macOS/iOS, Android).
+    preferredVoices: ['Tanishaa', 'Google বাংলা', 'Bangla India', 'Bengali India'],
     digits: '০১২৩৪৫৬৭৮৯',
     listSeparator: ', ',
 
@@ -27,7 +31,10 @@
         voiceOn: '🔊 কণ্ঠ চালু',
         voiceOff: '🔇 কণ্ঠ বন্ধ',
         voiceMissing: '🔇 কণ্ঠ নেই',
-        voiceMissingNote: 'এই ডিভাইসে {language} কণ্ঠ নেই, তাই অলি কথা বলতে পারবে না। সব লেখা পর্দায় থাকবে।'
+        voiceMissingNote: 'এই ডিভাইসে {language} কণ্ঠ নেই, তাই অলি কথা বলতে পারবে না। সব লেখা পর্দায় থাকবে।',
+        speedNormal: '🐇 স্বাভাবিক গতি',
+        speedSlow: '🐢 ধীর গতি',
+        speedLabel: 'কণ্ঠের গতি'
       },
 
       hero: {

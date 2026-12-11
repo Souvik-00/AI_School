@@ -106,12 +106,37 @@
       button.title = t('settings.voiceMissingNote', { language: I18n.pack.name });
       button.disabled = true;
       button.setAttribute('aria-pressed', 'false');
+      showSpeedSetting();
       return;
     }
     button.disabled = false;
     button.title = '';
     button.textContent = NG.Speech.enabled ? t('settings.voiceOn') : t('settings.voiceOff');
     button.setAttribute('aria-pressed', String(NG.Speech.enabled));
+    showSpeedSetting();
+  }
+
+  // Multiplies the language's own speech rate.
+  const VOICE_SPEEDS = { normal: 1, slow: 0.8 };
+
+  function showSpeedSetting() {
+    const button = byId('speedToggle');
+    const slow = NG.Storage.data.settings.voiceSpeed === 'slow';
+    button.textContent = slow ? t('settings.speedSlow') : t('settings.speedNormal');
+    button.title = t('settings.speedLabel');
+    button.setAttribute('aria-label', `${t('settings.speedLabel')}: ${button.textContent}`);
+    button.setAttribute('aria-pressed', String(slow));
+    // Speed means nothing when Ollie can't speak.
+    button.disabled = !NG.Speech.supported || !NG.Speech.hasVoice || !NG.Speech.enabled;
+  }
+
+  function toggleSpeed() {
+    const settings = NG.Storage.data.settings;
+    settings.voiceSpeed = settings.voiceSpeed === 'slow' ? 'normal' : 'slow';
+    NG.Storage.save();
+    NG.Speech.setSpeed(VOICE_SPEEDS[settings.voiceSpeed]);
+    showSpeedSetting();
+    NG.Game.listenAgain();
   }
 
   function showSoundSetting() {
@@ -190,7 +215,12 @@
 
   function applyLanguage(code) {
     I18n.setLanguage(code);
-    NG.Speech.setLanguage(I18n.pack.speechLang);
+    const pack = I18n.pack;
+    NG.Speech.setLanguage(pack.speechLang, {
+      rate: pack.speechRate,
+      pitch: pack.speechPitch,
+      preferredVoices: pack.preferredVoices
+    });
     showLanguageText();
   }
 
@@ -216,6 +246,7 @@
 
     const settings = NG.Storage.data.settings;
     NG.Speech.setEnabled(settings.voice);
+    NG.Speech.setSpeed(VOICE_SPEEDS[settings.voiceSpeed] || 1);
     NG.Sound.setEnabled(settings.sounds);
 
     buildLanguageControls();
@@ -235,6 +266,7 @@
     on('listen', () => NG.Game.listenAgain());
     on('showMe', () => NG.Game.showMeHow());
     on('voiceToggle', toggleVoice);
+    on('speedToggle', toggleSpeed);
     on('soundToggle', toggleSounds);
     on('resetProgress', resetProgress);
 

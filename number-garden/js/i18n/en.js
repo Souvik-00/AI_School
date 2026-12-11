@@ -17,6 +17,10 @@
     name: 'English',
     htmlLang: 'en',
     speechLang: 'en-IN',
+    speechRate: 0.85,
+    speechPitch: 1.08,
+    // Parts of voice names, best first (Windows/Edge, Chrome, macOS/iOS, Android).
+    preferredVoices: ['Neerja', 'Heera', 'Google English (India)', 'Veena', 'Rishi', 'English India'],
     digits: '0123456789',
     listSeparator: ', ',
 
@@ -31,7 +35,10 @@
         voiceOn: '🔊 Voice on',
         voiceOff: '🔇 Voice off',
         voiceMissing: '🔇 No voice',
-        voiceMissingNote: 'This device has no {language} voice, so Ollie can’t speak. All the words are still on screen.'
+        voiceMissingNote: 'This device has no {language} voice, so Ollie can’t speak. All the words are still on screen.',
+        speedNormal: '🐇 Normal speed',
+        speedSlow: '🐢 Slow speed',
+        speedLabel: 'Voice speed'
       },
 
       hero: {

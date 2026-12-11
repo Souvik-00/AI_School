@@ -14,6 +14,10 @@
     name: 'हिन्दी',
     htmlLang: 'hi',
     speechLang: 'hi-IN',
+    speechRate: 0.8,
+    speechPitch: 1.05,
+    // Parts of voice names, best first (Windows/Edge, Chrome, macOS/iOS, Android).
+    preferredVoices: ['Swara', 'Kalpana', 'Google हिन्दी', 'Lekha', 'Hindi India'],
     digits: '०१२३४५६७८९',
     listSeparator: ', ',
 
@@ -28,7 +32,10 @@
         voiceOn: '🔊 आवाज़ चालू',
         voiceOff: '🔇 आवाज़ बंद',
         voiceMissing: '🔇 आवाज़ नहीं',
-        voiceMissingNote: 'इस डिवाइस में {language} की आवाज़ नहीं है, इसलिए ऑली की आवाज़ नहीं आएगी। सारे शब्द स्क्रीन पर दिखते रहेंगे।'
+        voiceMissingNote: 'इस डिवाइस में {language} की आवाज़ नहीं है, इसलिए ऑली की आवाज़ नहीं आएगी। सारे शब्द स्क्रीन पर दिखते रहेंगे।',
+        speedNormal: '🐇 सामान्य गति',
+        speedSlow: '🐢 धीमी गति',
+        speedLabel: 'आवाज़ की गति'
       },
 
       hero: {

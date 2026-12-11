@@ -8,6 +8,10 @@
  * If the device has no voice for the chosen language, Ollie stays
  * quiet instead of reading Hindi or Bengali with an English voice;
  * all the text is still shown on screen.
+ *
+ * Tuning: each language file can set speechRate, speechPitch and
+ * preferredVoices (parts of voice names, tried in order). The player's
+ * "Voice speed" setting multiplies the language's rate.
  */
 (function (NG) {
   'use strict';
@@ -16,6 +20,10 @@
 
   let enabled = true;
   let speechLang = 'en-IN';
+  let preferredVoices = [];
+  let baseRate = 0.85;
+  let basePitch = 1.08;
+  let speedFactor = 1;
   let chosenVoice = null;
   let voiceCount = 0;
   let speakId = 0;
@@ -23,6 +31,14 @@
   const listeners = [];
 
   const normalise = (lang) => String(lang || '').replace('_', '-').toLowerCase();
+  const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+  const number = (value, fallback) => (Number.isFinite(Number(value)) && value !== null && value !== '' ? Number(value) : fallback);
+
+  // Safe limits: outside these many voices sound garbled or robotic.
+  const RATE_MIN = 0.6;
+  const RATE_MAX = 1.2;
+  const PITCH_MIN = 0.8;
+  const PITCH_MAX = 1.4;
 
   function chooseVoice() {
     if (!supported) return;
@@ -30,7 +46,16 @@
     const wanted = normalise(speechLang);
     const prefix = wanted.slice(0, 2);
     voiceCount = voices.length;
+    const sameLanguage = (voice) => normalise(voice.lang) === wanted || normalise(voice.lang).startsWith(prefix);
+    // A preferred voice wins, but only if it speaks this language.
+    let preferred = null;
+    for (const name of preferredVoices) {
+      const part = String(name).toLowerCase();
+      preferred = voices.find((voice) => sameLanguage(voice) && voice.name.toLowerCase().includes(part));
+      if (preferred) break;
+    }
     chosenVoice =
+      preferred ||
       voices.find((voice) => normalise(voice.lang) === wanted) ||
       voices.find((voice) => normalise(voice.lang).startsWith(prefix + '-')) ||
       voices.find((voice) => normalise(voice.lang) === prefix) ||
@@ -70,11 +95,28 @@
       if (!enabled) this.stop();
     },
 
-    /** Switches the voice language, e.g. "hi-IN". */
-    setLanguage(lang) {
+    /**
+     * Switches the voice language, e.g. "hi-IN".
+     * Options: { rate, pitch, preferredVoices } from the language file;
+     * anything missing uses the defaults.
+     */
+    setLanguage(lang, options = {}) {
       this.stop();
       speechLang = lang;
+      baseRate = number(options.rate, 0.85);
+      basePitch = number(options.pitch, 1.08);
+      preferredVoices = Array.isArray(options.preferredVoices) ? options.preferredVoices : [];
       chooseVoice();
+    },
+
+    /** The player's speed choice: 1 = normal, below 1 = slower. */
+    setSpeed(factor) {
+      speedFactor = number(factor, 1);
+    },
+
+    /** Name of the voice in use, or '' when the browser default is used. */
+    get voiceName() {
+      return chosenVoice ? chosenVoice.name : '';
     },
 
     /** Runs a callback whenever the available voices change. */
@@ -97,8 +139,8 @@
       try {
         const utterance = new SpeechSynthesisUtterance(text);
         utterance.lang = speechLang;
-        utterance.rate = 0.85;
-        utterance.pitch = 1.08;
+        utterance.rate = clamp(baseRate * speedFactor, RATE_MIN, RATE_MAX);
+        utterance.pitch = clamp(basePitch, PITCH_MIN, PITCH_MAX);
         if (chosenVoice) utterance.voice = chosenVoice;
 
         utterance.onstart = () => {
